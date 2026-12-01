@@ -18,13 +18,13 @@
 		<PackageId>Vitvov.Maui.PDFView</PackageId>
 		<Authors>Vitalii Vovchok</Authors>
 		<Company>Vitalii Vovchok</Company>
-		<Description>MAUI library for displaying PDF files</Description>
+		<Description>Free, open-source PDF viewer for .NET MAUI on Android, iOS, macOS and Windows. Supports zoom, page navigation, and loading PDFs from files, URLs, embedded assets and byte arrays.</Description>
 		<PackageProjectUrl>https://github.com/vitalii-vov/Maui.PDFView</PackageProjectUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<Version>1.8.4</Version>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
-		<PackageTags>maui;pdf;view;viewer;pdfviewe;pdfviewer;ios;android;pdfkit</PackageTags>
+		<PackageTags>maui;dotnet-maui;dotnet-maui-controls;pdf;pdfviewer;pdf-viewer;maui-pdf-viewer;xaml;android;ios;windows;maccatalyst;pdfkit</PackageTags>
 		<RepositoryUrl>https://github.com/vitalii-vov/Maui.PDFView</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 	</PropertyGroup>
