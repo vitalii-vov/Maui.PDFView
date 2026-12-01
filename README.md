@@ -1,5 +1,10 @@
-# <img src="icon.png" width="32" /> Maui.PDFView
-Library for display PDF files in .NET MAUI on Android, iOS, MacOS and Windows
+# <img src="icon.png" width="32" /> Maui.PDFView — PDF Viewer for .NET MAUI
+
+**A free, open-source PDF viewer for .NET MAUI on Android, iOS, macOS (Mac Catalyst) and Windows.**
+
+Embed PDF documents directly in your mobile and desktop apps with a shared XAML control. Display invoices, reports, manuals and other PDF files with zoom, page navigation and customizable page appearance.
+
+Maui.PDFView uses native platform PDF APIs: Android's `PdfRenderer`, Apple's PDFKit on iOS and Mac Catalyst, and `Windows.Data.Pdf` on Windows. No WebView or JavaScript PDF viewer is required.
 
 [![NuGet](https://img.shields.io/nuget/v/Vitvov.Maui.PDFView?style=for-the-badge)](https://www.nuget.org/packages/Vitvov.Maui.PDFView)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Vitvov.Maui.PDFView?style=for-the-badge)](https://www.nuget.org/packages/Vitvov.Maui.PDFView)
@@ -7,9 +12,25 @@ Library for display PDF files in .NET MAUI on Android, iOS, MacOS and Windows
 
 ![last commit](https://img.shields.io/github/last-commit/vitalii-vov/Maui.PDFView?style=for-the-badge)
 
-| Platform  | Android | iOS | MacOS | Windows |
-| :-------- | :-----  | :-- | :---- | :------ |
-| Supported | ✅      | ✅   | ✅    | ✅      |
+[Features](#features) · [Installation](#installation) · [Usage](#usage) · [Personalization](#personalization) · [Sample app](Example)
+
+## Features
+
+- **Mobile and desktop support** — use the same `PdfView` API on Android, iOS, macOS via Mac Catalyst, and Windows.
+- **Multiple PDF sources** — display local files, or use the included helper classes to prepare PDFs from URLs, embedded resources and byte arrays.
+- **Zoom control** — let users zoom into documents and configure the maximum zoom with `MaxZoom`.
+- **Page navigation and MVVM bindings** — navigate with the two-way `PageIndex` property and track page changes through `PageChangedCommand`.
+- **Vertical or horizontal scrolling** — choose the document orientation with `IsHorizontal`.
+- **Customizable page appearance** — configure page margins, shadows and cropping with `PageAppearance`.
+- **MIT licensed** — use the library in personal and commercial projects.
+
+The viewer's `Uri` property accepts a **local file path**. For URLs, embedded resources and byte arrays, call the appropriate helper's `GetFilePathAsync()` method first; see [PDF source helpers](#helper-classes-implementing-ipdfsource).
+
+## Supported platforms and .NET versions
+
+| Platform  | Android | iOS | macOS | Windows |
+| :-------- | :-----  | :-- |:------| :------ |
+| Supported | ✅      | ✅   | ✅     | ✅      |
 
 | .NET 9 | .NET 10 |
 |:-------|:--------|
@@ -20,7 +41,16 @@ https://github.com/vitalii-vov/Maui.PDFView/assets/71486507/4977ede8-c8db-454f-9
 
 &nbsp;<br>
 ## Installation
+
+Using the .NET CLI:
+
+```sh
+dotnet add package Vitvov.Maui.PDFView
 ```
+
+Or the NuGet Package Manager Console:
+
+```powershell
 Install-Package Vitvov.Maui.PDFView
 ```
 
@@ -64,7 +94,7 @@ Add `PdfView` to XAML
         IsHorizontal="{Binding IsHorizontal}"
         Uri="{Binding PdfSource}"
         MaxZoom="4"
-        PageIndex="{Binding PageInex}"
+        PageIndex="{Binding PageIndex}"
         PageChangedCommand="{Binding PageChangedCommand}">
     </pdf:PdfView>
 
